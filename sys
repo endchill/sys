@@ -40,6 +40,7 @@ ${BOLD}${RED}Commands:${RESET}
     ${GREEN}rt, --rt, --restart${RESET}           Restart service(s)
     ${GREEN}rd, --rd, --reload${RESET}            Reload service(s)
     ${GREEN}sp, --sp, --stop${RESET}              Stop service(s)
+    ${GREEN}kl, --kl, --kill${RESET}              Kill service(s)
     ${GREEN}ss, --ss, --status${RESET}            Status service(s)
     ${GREEN}ee, --ee, --enable${RESET}            Enable service(s)
     ${GREEN}de, --de, --disable${RESET}           Disable service(s)
@@ -64,7 +65,7 @@ function _operation() {
 
 args=$(getopt \
     --options "hun" \
-    --longoptions "help,user,now,start,restart,reload,stop,status,enable,disable,daemon-reload,st,rt,rd,sp,ss,ee,de,dr" \
+    --longoptions "help,user,now,start,restart,reload,stop,kill,status,enable,disable,daemon-reload,st,rt,rd,sp,kl,ss,ee,de,dr" \
     -n "sys" -- "$@")
 
 
@@ -97,6 +98,10 @@ while true; do
         ;;
         "--stop"|"--sp")
             _operation "stop"
+            shift
+        ;;
+        "--kill"|"--kl")
+            _operation "kill"
             shift
         ;;
         "--status"|"--ss")
@@ -133,7 +138,7 @@ done
 
 if [[ -n "${operation:-}" ]]; then
     case "$operation" in
-        "start"|"restart"|"reload"|"stop"|"status")
+        "start"|"restart"|"reload"|"stop"|"kill"|"status")
             if [[ "$user" == true ]]; then
                 systemctl --user "$operation" "$@"
             else
@@ -202,6 +207,14 @@ else
                 systemctl --user stop "$@"
             else
                 sudo systemctl stop "$@"
+            fi
+        ;;
+        "kl")
+            shift
+            if [[ "$user" == true ]]; then
+                systemctl --user kill "$@"
+            else
+                sudo systemctl kill "$@"
             fi
         ;;
         "ss")
