@@ -39,7 +39,7 @@ $ sys st nginx
 
 **Enable a system service and start it immediately:**
 ```console
-$ sys -n ee docker
+$ sys -n en docker
 ```
 
 **Reload a user service:**
