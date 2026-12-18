@@ -26,8 +26,8 @@ $ sys [options] <command> [args]
 - `sp`  Stop service(s)
 - `kl`  Kill service(s)
 - `ss`  Status service(s)
-- `ee`  Enable service(s)
-- `de`  Disable service(s)
+- `en`  Enable service(s)
+- `di`  Disable service(s)
 - `dr`  Daemon reload systemd
 
 ### Examples
